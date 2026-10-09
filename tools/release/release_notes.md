@@ -76,7 +76,7 @@ The story, the realms and the real content come later.
 ## Downloads
 
 * **Windows**: `Nevermore2-tech-demo-windows.zip`. Unzip, run `Nevermore2.exe`
-  for the start menu, or `Test yard.bat` / `Combat arena.bat` to jump in. The exe isn't signed,
+  for the title screen (Debug on its menu picks any map), or `Test yard.bat` / `Combat arena.bat` to jump in. The exe isn't signed,
   so Windows may warn you: **More info**, then **Run anyway**
 * **Linux**: `Nevermore2-tech-demo-linux.tar.gz`. Run `./Nevermore2.x86_64`,
   `./test-yard.sh` or `./combat-arena.sh`
