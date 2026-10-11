@@ -4,11 +4,10 @@ Setup, commands, tests, the art pipeline and the project's rules. What the game
 is and how it plays is in the [README](../README.md); what's next is in
 [ROADMAP.md](ROADMAP.md).
 
-## The one hard rule: no the publisher material
+## The one hard rule: no commercial game material
 
-This is a fan project. Nothing from *the original game* or any other commercial
-game goes in the repo: no ripped art, sound, music, text, maps or data. Names of
-the original's characters and places are referenced as fan canon only. All art
+Nothing from any commercial game goes in the repo: no ripped art, sound, music,
+text, maps or data. All art
 comes from free libraries with licenses that allow redistribution (see
 [CREDITS.md](../CREDITS.md)) or is written for this project.
 
