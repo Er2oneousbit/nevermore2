@@ -4,12 +4,12 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Tech demo](https://img.shields.io/badge/download-tech%20demo-orange.svg)](https://github.com/Er2oneousbit/nevermore2/releases/tag/tech-demo)
 
-A fan sequel to *the original game* (1995): a top-down action RPG
-about a kid (play as a girl or a boy), a shelter dog, and a world built from dreams. Thirty years after
-the original, Professor Rufflestein's machine wakes up again, and so does Karltron.
+A top-down action RPG about a kid (play as a girl or a boy), a shelter dog, and
+a world built from dreams. In a quiet town, a professor's old machine wakes up
+again, and so does the android butler who was switched off beside it.
 
-It's drawn the way the publisher remakes its own SNES classics (Octopath
-Traveler, Dragon Quest III HD-2D): pixel-art sprites standing in a lit 3D world,
+It's drawn in the HD-2D style (think Octopath Traveler):
+pixel-art sprites standing in a lit 3D world,
 with real sun shadows, light shafts through the trees, tilt-shift blur, a
 reflective pond and drifting cloud shadows. It runs pixel-perfect on any
 monitor, from a Steam Deck to a 48:9 triple-wide.
@@ -127,9 +127,9 @@ one-person project, so pull requests and feature requests aren't taken.
 
 ---
 
-*the original game is © the publisher. This is a non-commercial fan project,
-not affiliated with or endorsed by the publisher. It contains no material from
-the original game.*
+*This is a non-commercial fan project, inspired by 16-bit action RPGs. It is
+not affiliated with or endorsed by any game company and contains no material
+from any commercial game.*
 
 Written with help from Claude (Anthropic) via Claude Code.
 

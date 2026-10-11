@@ -7,9 +7,8 @@ built: the HD-2D look, the dog, talking to people, and combat. It gets
 updated as the mechanics are polished. The story, the realms and the
 real content come later.
 
-A non-commercial fan project. the original game is (c) the publisher; this
-is not affiliated with or endorsed by the publisher and contains no material
-from the original game.
+A non-commercial fan project, inspired by 16-bit action RPGs. Not affiliated
+with any game company; it contains no material from any commercial game.
 
 
 HOW TO START
