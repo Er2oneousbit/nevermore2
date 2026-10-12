@@ -1,17 +1,17 @@
 # Art Spec: HD-2D on the LPC library
 
-**Rule for every decision:** *Would this feel right in the original game?
+**Rule for every decision:** *Would this feel right in a 1995 SNES action RPG?
 Then modernize how it's done.* Keep the original's soul, drop the 1995
 hardware limits.
 
-**The look (decided October 2026): HD-2D**, the publisher's own way of
-modernizing its SNES games (Octopath Traveler, Live A Live, Dragon Quest III
+**The look (decided October 2026): HD-2D**, a way of
+modernizing SNES-era games (Octopath Traveler, Live A Live, Dragon Quest III
 HD-2D): pixel-art sprites standing in a lit 3D world with real shadows,
 depth-of-field blur, bloom and light shafts. Free assets only.
 
 **Where the art comes from:** the **LPC (Liberated Pixel Cup)** library, mainly
 **LPC Revised** by Eliza Wyatt and contributors. It was drawn to evoke the SNES
-Mana games, which is the right family for the original game, and it's free
+Mana games, which is the right family for a 1995 SNES action RPG, and it's free
 to use with credit. Credits live in [`CREDITS.md`](../CREDITS.md).
 
 ---
@@ -181,7 +181,7 @@ kid walking behind the tree.
 | Element | Why |
 |---|---|
 | 3/4 view, tile-based worlds | The core look |
-| **Grounded art style** | the original was more Western and less chibi than Secret of Mana; LPC Revised fits |
+| **Grounded art style** | Western-leaning and less chibi than the usual SNES action RPG; LPC Revised fits |
 | Ring menu, charge attacks | Combat identity |
 | Alchemy with ingredient pairs | Signature system |
 | Dog sniffing and form changes | The series hook (the dog sheet's head-down "eat" row becomes sniffing) |

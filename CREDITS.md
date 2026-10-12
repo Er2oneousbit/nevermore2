@@ -4,8 +4,7 @@ This game uses free art from the **Liberated Pixel Cup (LPC)** community.
 Every license below requires attribution, so this file and the `credits/`
 folder ship with the game. **Adding art? Credit it here in the same commit.**
 
-the original game is © the publisher. This is a non-commercial fan project and
-is not affiliated with the publisher.
+This is a non-commercial fan project.
 
 ---
 
