@@ -14,8 +14,8 @@ beat Karltron in 1995 is the kid's dad. Realms (being redesigned), a dog that
 changes form in each, alchemy, and the ring menu (the outline is in the design
 bible).
 
-It's drawn in **HD-2D**: pixel-art sprites in a lit 3D world, the way Square
-Enix remakes its own SNES games. All art is free and credited (the LPC library),
+It's drawn in **HD-2D**: pixel-art sprites in a lit 3D world, the way classic
+SNES games get remade today. All art is free and credited (the LPC library),
 and the game runs pixel-perfect on any monitor shape.
 
 The first goal is a **vertical slice**: the prologue (the dare, the mansion,

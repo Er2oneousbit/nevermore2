@@ -12,8 +12,8 @@ it's not decided yet. **Locked** = agreed, don't change without discussion.
   the shape of each inhabitant's ideal, at a party in Podunk. It goes wrong and
   traps the guests.
 - **1995:** A boy and his dog wander into the abandoned mansion and get pulled
-  in. The four realms (the prehistoric realm, the ancient realm, the gothic realm, the space-station realm) were the
-  trapped residents' utopias. Karltron, Rufflestein's android butler, turned
+  in. Four realms (a prehistoric jungle, an ancient empire, a gothic city
+  and a space station) were the trapped residents' utopias. Karltron, Rufflestein's android butler, turned
   evil after getting an intelligence chip and sabotaged everything.
 - **Ending:** Rufflestein deactivates Karltron. Nevermore destabilizes and
   collapses. Rufflestein sends everyone home. The boy wakes up outside a movie
@@ -21,7 +21,6 @@ it's not decided yet. **Locked** = agreed, don't change without discussion.
 - **Post-credits:** Rufflestein pats a docile Karltron ("no more plans for
   world domination, OK?"). After he leaves, Karltron grins at the camera.
   "THE END?"
-- Cut content: a fifth realm, a cut fifth realm ("pink and purple... excessively so").
 
 ## 2. Locked decisions
 
@@ -209,9 +208,9 @@ appears when Dad comes in (section 4).
 
 **Content yardstick** (from studying the original's walkthroughs; the full notes
 are local, in `research/`). Guidance, not rules:
-- The original, per realm (main path): the prehistoric realm 13 areas, 3 bosses, 4
-  mini-fights, ~12 set pieces; the ancient realm 14, 5, 6, ~18; the gothic realm 16, 5, 4, ~19 (the
-  densest); the space-station realm 12, 3, 2 plus the final waves, ~11. In all about 56 areas,
+- The original, per realm (main path): the first 13 areas, 3 bosses, 4
+  mini-fights, ~12 set pieces; the second 14, 5, 6, ~18; the third 16, 5, 4, ~19
+  (the densest); the fourth 12, 3, 2 plus the final waves, ~11. In all about 56 areas,
   17 major bosses, ~17 mini-boss or ambush fights, ~60 set pieces, 6 towns, 34
   alchemy formulas, about 16 hours for the main story
 - Its rhythm: an area every ~18 minutes, a boss-tier fight every 30 to 35
