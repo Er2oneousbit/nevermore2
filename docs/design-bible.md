@@ -6,7 +6,7 @@ it's not decided yet. **Locked** = agreed, don't change without discussion.
 
 ---
 
-## 1. Canon from the original (verified)
+## 1. Backstory
 
 - **1965:** Professor Sidney Rufflestein unveils Nevermore, a world that takes
   the shape of each inhabitant's ideal, at a party in Podunk. It goes wrong and
@@ -17,7 +17,7 @@ it's not decided yet. **Locked** = agreed, don't change without discussion.
   evil after getting an intelligence chip and sabotaged everything.
 - **Ending:** Rufflestein deactivates Karltron. Nevermore destabilizes and
   collapses. Rufflestein sends everyone home. The boy wakes up outside a movie
-  theater showing a film called "the original game."
+  theater showing a film called "Mystery of Nevermore."
 - **Post-credits:** Rufflestein pats a docile Karltron ("no more plans for
   world domination, OK?"). After he leaves, Karltron grins at the camera.
   "THE END?"
@@ -38,7 +38,7 @@ it's not decided yet. **Locked** = agreed, don't change without discussion.
 | The 1995 boy | **The kid's dad**, now 43. He never told anyone what happened. Never named on screen, as in the original |
 | Kid's voice | **Modern kid references**, but only to **fictional** games, streamers and memes made up for this world (no real brands; ages slower) |
 | Stakes | An anchored kid **never wakes up**: trapped in Nevermore 2.0, as the 1965 guests were for 30 years. Real time is **one October night** |
-| Style | **HD-2D**: pixel-art sprites (LPC library, 32 px) in a lit 3D world, like the publisher's Octopath Traveler / DQ3 HD-2D. Free assets only (see art-spec.md) |
+| Style | **HD-2D**: pixel-art sprites (LPC library, 32 px) in a lit 3D world, like Octopath Traveler / DQ3 HD-2D. Free assets only (see art-spec.md) |
 | Engine | Godot 4 |
 
 ## 3. Lore: the v2 chip

@@ -7,7 +7,7 @@ decisions live in [design-bible.md](design-bible.md).
 
 ## The plan
 
-A sequel to *the original game* (1995), thirty years on. A 13-year-old (a girl
+A story set thirty years after a 1995 incident in Podunk. A 13-year-old (a girl
 or a boy, the player's choice) and a shelter dog are pulled into Nevermore 2.0, a world that grows from the dreams of
 whoever enters it, and Karltron wants the kid back as his "anchor". The boy who
 beat Karltron in 1995 is the kid's dad. Realms (being redesigned), a dog that
@@ -23,13 +23,10 @@ Karltron waking) into the first realm.
 
 ## Next up (suggested order)
 
-0. **The rebrand** (owner, 2026-10-10): the game becomes *Mystery of Nevermore:
-   Return to the Dream*, with new names for Karltron, Professor Rufflestein,
-   Podunk and Nevermore (a list is waiting for the owner's pick), the README,
-   release notes and credits no longer calling it a *the original game*
-   sequel, the exe and downloads renamed, and the GitHub repo renamed (the
-   owner does that in GitHub's settings, then the remote here is updated).
-   One builder, tests for the new names, a full pass of dialogue and docs.
+0. **The rebrand, last step** (owner, 2026-10-10): the title and the story
+   names are done (see "Done: the story names"). Only the git-history purge is
+   left, so old commits stop carrying the previous names; it waits on the
+   owner.
 0b. **The title's mansion art**: the Victorian silhouette now on the title
    looked cheap next to the original's gloomy stone estate. A stone-estate
    rebuild exists on the local, unpushed branch `title-estate` (pixel-textured
@@ -69,10 +66,11 @@ the orange shelter tag).
 
 | Date | Decision |
 |---|---|
-| 2026-10-10 | **Rebrand to *Mystery of Nevermore: Return to the Dream*** (owner: "that shouldn't draw attention of lawyers"). Full scope: the title, new names for Karltron, Rufflestein, Podunk and Nevermore, no more "sequel to the original game" wording, the exe, downloads and the GitHub repo renamed. Not legal advice: the story's names and the the publisher disclaimer pointed straight at the original, so the title alone wasn't enough. Names are awaiting the owner's pick |
+| 2026-10-12 | **Story names: Karltron, Professor Rufflestein, Nevermore; Podunk kept** (owner: near-miss names that are an obvious nod but not the same names). The town stays Podunk |
+| 2026-10-10 | **Rebrand to *Mystery of Nevermore: Return to the Dream*** (owner: "that shouldn't draw attention of lawyers"). Full scope: the title, new story names, no more sequel wording, the exe, downloads and the GitHub repo renamed. Not legal advice: the story's names and a disclaimer pointed straight at another game, so the title alone wasn't enough. The names were picked on 2026-10-12 (next row) |
 | 2026-10-10 | **The title's mansion is a gloomy stone estate, not a Victorian house** (owner, from screenshots of the original: caryatid-style statues, gargoyle over the door, guardian statues by wide steps, an orrery, stone gate pillars with broken gates, a flagstone path). Procedural boxes looked cheap; the fix is hero art (see Later), not more code |
 | 2026-10-09 | **Rats by day, skeletons by night; bats hidden in the canopy by day** (owner). Skeletons rise from the ground at dusk and sink at dawn; bats fly out of the oaks at dusk and back in at dawn; lighting follows the clock by the hour and the sky dial's sun and moon agree with the world's |
-| 2026-10-09 | **The title screen is the next milestone (v0.6) and the new main scene** (owner). A live HD-2D backdrop (the Rufflestein lot's iron gate at night: fireflies, light fog, a slow camera drift, crickets), the logo "Mystery of Nevermore" with "Return to the Dream" beneath, a pulsing "Press any key", then New Game / Continue (greyed out: no saves yet, see the save system under Later) / Settings / Debug (the debug start menu, visible while it's a tech demo) / Quit, with a title theme from the CC0 JRPG packs. New Game asks boy or girl, the kid's name (letter grid or keyboard, about 10 letters), the dog's name (Biscuit), then starts the prologue from the beginning. The pause menu gets "Quit to title" and the slice end returns to the title. `--yard` / `--arena` still skip it |
+| 2026-10-09 | **The title screen is the next milestone (v0.6) and the new main scene** (owner). A live HD-2D backdrop (the Rufflestein lot's iron gate at night: fireflies, light fog, a slow camera drift, crickets), the logo with a subtitle beneath, a pulsing "Press any key", then New Game / Continue (greyed out: no saves yet, see the save system under Later) / Settings / Debug (the debug start menu, visible while it's a tech demo) / Quit, with a title theme from the CC0 JRPG packs. New Game asks boy or girl, the kid's name (letter grid or keyboard, about 10 letters), the dog's name (Biscuit), then starts the prologue from the beginning. The pause menu gets "Quit to title" and the slice end returns to the title. `--yard` / `--arena` still skip it |
 | 2026-10-09 | **Play as a girl or a boy; the dialogue adapts** (owner: "main character should be a choice between girl or boy... framework to auto change dialogue based on that"). The story is the same either way (Karltron sees Dad's face in the kid's). Text uses tokens (`{he}`, `{son}`, `{boy\|girl}`...), one resolver for dialogue, HUD and names. Changes the design-bible Lead row |
 | 2026-10-09 | **A sky dial clock at the top centre, the quick slots at the bottom centre, unequal phase hours** (owner). One real minute is one game hour; morning 5:00-11:00, day 11:00-17:00, golden 17:00-20:00, night 20:00-5:00 (a longer night, OK'd). The dial shows the sun and moon opposite each other on a turning wheel;; no clock text at all (owner) |
 | 2026-10-09 | **The dog sniffs out hidden items in any stance when it's calm** (owner); Search is the keener, braver version (farther, quicker, skips fights). The dog's bite is a leap and bite, like the original |
@@ -102,14 +100,27 @@ the orange shelter tag).
 | 2026-10-06 | **Any monitor shape**, 16:9 to 48:9 and Steam Deck, pixel-perfect: integer scaling that fills the window, no black bars |
 | (design bible) | Story, cast, realms, dog forms and Mission 1 are locked in [design-bible.md](design-bible.md) section 2 |
 
+## Done: the story names
+
+The story names are in: Karltron (the android butler), Professor Rufflestein
+(the inventor) and Nevermore (the dream world, "Nevermore 2.0"); Podunk stays.
+Changed in every tracked file: dialogue, character data, `data/names.json`,
+scripts and scenes, tests, docs, and the release notes. The lot realm files
+moved with `git mv` to `realms/podunk/rufflestein_lot*` and every `res://` path
+was fixed. Test env vars are now `NEVERMORE_*` and the debug help names
+`nevermore2.exe`. The design bible's section 1 is in-world backstory (a 1965
+unveiling, a 1995 boy and his dog, a film called "Mystery of Nevermore"), and the
+docs no longer name any other game or its publisher. Measured: `git grep` for
+the old names, the old publisher and the old title finds nothing. Tests:
+see the commit message.
+
 ## Released: v0.7.0 (2026-10-11)
 
 The retitle: the game is *Mystery of Nevermore: Return to the Dream* (title
 screen, project name, exe and download names, README, release notes, security
 and contributing docs, the repo renamed to `nevermore2`). The sequel wording and
-the the publisher disclaimer are gone. The story's names (Karltron, Rufflestein,
-Podunk, Nevermore) are NOT renamed yet; that and a history purge wait for the
-owner's picks (Next up item 0). The old `tech-demo` release was deleted and
+the disclaimer are gone. The story's names were still
+to be picked; they landed after this release (see "Done: the story names"). The old `tech-demo` release was deleted and
 rebuilt.
 
 ## Released: v0.6.0 (2026-10-10)

@@ -10,7 +10,7 @@ Practice run of the "Game Design Doc Template (for building with AI)". Pre-fille
 | One-line hook | A kid and a shelter dog fall into a dream world, and you switch between them at any time to solve it, in the style of a 90s SNES action RPG with modern HD-2D lighting |
 | Genre | Top-down action RPG |
 | Perspective | 3/4 top-down; pixel sprites in a lit 3D world (HD-2D) |
-| Reference games | Secret of Mana / the original game for structure, ring menu and the boy-and-dog pair; Octopath Traveler for the HD-2D look |
+| Reference games | 1990s SNES action RPGs for structure, ring menu and the boy-and-dog pair; Octopath Traveler for the HD-2D look |
 | The twist | The dog changes form in each realm (each form leaves a permanent passive), and the other half of the pair is always on the map: you swap control any time, give them stances, and tell them to stay put to solve split-up puzzles |
 | Player fantasy | A funny, scared 13-year-old who goes in anyway, with a dog who always has their back |
 
@@ -20,7 +20,7 @@ Practice run of the "Game Design Doc Template (for building with AI)". Pre-fille
 |---|---|
 | Every 30 seconds | Fight with the auto-charging weapon, swap between kid and dog, let the dog sniff out hidden items |
 | Every 10 minutes | Clear an area, dig up ingredients and items, beat a mini-boss |
-| Every session | Finish a realm, collect a piece of the torn clipping, brew alchemy formulas, edge toward Dad's secret and Karltron (old name) |
+| Every session | Finish a realm, collect a piece of the torn clipping, brew alchemy formulas, edge toward Dad's secret and Karltron |
 
 Controls (known so far; confirm the rest):
 
@@ -49,11 +49,11 @@ Failure and difficulty: Normal and Hard playthroughs, with every lever in one ta
 
 ## 4. World, story and tone
 
-- **Setting:** Podunk, October 2025, then the dream world (Nevermore 2.0, old name). Real time is one October night.
+- **Setting:** Podunk, October 2025, then the dream world (Nevermore 2.0). Real time is one October night.
 - **Main character:** a 13-year-old (boy or girl, the player's choice, player-named) who wanted the dog Dad didn't, and is sure Dad finds them boring.
-- **Antagonist:** Karltron (old name), a butler android whose imagination chip made him terrified of being switched off. He wants the kid as a human "anchor".
-- **Story in three sentences:** The kid breaks Dad's one rule and wakes the android in the old Rufflestein house (old name), and the dream swallows them and the dog. Across three realms they gather a torn photograph and learn the boy who beat Karltron in 1995 was Dad. In the end the kid, the dog and Dad face a machine that only wants not to be switched off, and choose what to do with it.
-- **Tone:** funny and warm with real fear underneath. Reference: the original the original game's mix of silly and creepy. Theme: nobody gets left behind.
+- **Antagonist:** Karltron, a butler android whose imagination chip made him terrified of being switched off. He wants the kid as a human "anchor".
+- **Story in three sentences:** The kid breaks Dad's one rule and wakes the android in the old Rufflestein house, and the dream swallows them and the dog. Across three realms they gather a torn photograph and learn the boy who beat Karltron in 1995 was Dad. In the end the kid, the dog and Dad face a machine that only wants not to be switched off, and choose what to do with it.
+- **Tone:** funny and warm with real fear underneath. Reference: a mix of silly and creepy. Theme: nobody gets left behind.
 - **World structure:** a hub (The Mansion That Was) with doors to the realms, played in any order. The realms are not designed yet.
 
 ## 5. Art direction
@@ -110,7 +110,7 @@ First art priorities (art is the current bottleneck): the stone-estate mansion f
 ## 10. Open questions, decisions and notes for Claude
 
 Open questions:
-- [ ] Pick the new names (Karltron, Rufflestein, Podunk, Nevermore)
+- [x] New names picked: Karltron, Professor Rufflestein, Nevermore (Podunk kept)
 - [ ] The realms: direction, lineup, the dog's form in each
 - [ ] Death behaviour, performance target, time and tool budget
 - [ ] Names for Maya, Dex, the fictional game and the streamer; Dad's old dog
