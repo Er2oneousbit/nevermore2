@@ -1,12 +1,12 @@
 # Game Design Doc: Mystery of Nevermore: Return to the Dream
 
-Practice run of the "Game Design Doc Template (for building with AI)". Pre-filled from the design bible, ROADMAP and art spec; the owner corrects it. **This doc is a one-page summary: `design-bible.md` still holds the full story and world rules, and "Locked" rows there win over anything here.** Names marked (old) are pending the rebrand.
+Practice run of the "Game Design Doc Template (for building with AI)". Pre-filled from the design bible, ROADMAP and art spec; the owner corrects it. **This doc is a one-page summary: `design-bible.md` still holds the full story and world rules, and "Locked" rows there win over anything here.**
 
 ## 1. Identity
 
 | Field | Answer |
 |---|---|
-| Working name | Mystery of Nevermore: Return to the Dream (names still to pick: see Open questions) |
+| Working name | Mystery of Nevermore: Return to the Dream |
 | One-line hook | A kid and a shelter dog fall into a dream world, and you switch between them at any time to solve it, in the style of a 90s SNES action RPG with modern HD-2D lighting |
 | Genre | Top-down action RPG |
 | Perspective | 3/4 top-down; pixel sprites in a lit 3D world (HD-2D) |
@@ -121,6 +121,7 @@ Decision log (newest first):
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-10-12 | Story names: Karltron, Professor Rufflestein, Nevermore; Podunk kept | Near-miss names: an obvious nod, but not the same names |
 | 2026-10-10 | Rebrand to Mystery of Nevermore: Return to the Dream | Owner wants it to stand on its own and avoid legal attention |
 | 2026-10-10 | The title mansion is a gloomy stone estate | Owner's reference screenshots of the original |
 | 2026-10-09 | Rats by day, skeletons by night | Owner call |
