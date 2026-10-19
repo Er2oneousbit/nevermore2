@@ -38,6 +38,13 @@ CLAUDE.md
 # Logs
 *.log
 
+# A local copy of the engine, screen recordings and git backup bundles
+# (hundreds of MB; one `git add -A` would commit them). Put an empty
+# .gdignore in godot/ so the editor doesn't scan it either.
+/godot/
+*.mp4
+*.bundle
+
 # Art pipeline download cache (tools/art/build_art.py re-downloads it)
 tools/art/.cache/
 tools/audio/.cache/

@@ -26,7 +26,14 @@ Karltron waking) into the first realm.
 0. **The rebrand, last step** (owner, 2026-10-10): the title and the story
    names are done (see "Done: the story names"). Only the git-history purge is
    left, so old commits stop carrying the previous names; it waits on the
-   owner.
+   owner. State on 2026-10-19 (audit): the local history is already rewritten
+   (no commit shares a hash with GitHub), but commit 71792ab (the design doc)
+   still carries the old names in its content. GitHub's `main` still has the
+   old history (8 commits with the old robot name). Finishing means scrubbing
+   that commit, then a force-push of `main` and the branches. `origin` had
+   been removed locally; the audit re-added it (fetch only, nothing pushed).
+   GitHub's tree also still holds the game design doc template `.docx` at the
+   root, which the local history no longer has; the force-push drops it.
 0b. **The title's mansion art**: the Victorian silhouette now on the title
    looked cheap next to the original's gloomy stone estate. A stone-estate
    rebuild exists on the local, unpushed branch `title-estate` (pixel-textured
@@ -100,6 +107,17 @@ the orange shelter tag).
 | 2026-10-06 | **32 px tiles, 640x360 base view** (was 16 px / 384x216), to use the LPC library |
 | 2026-10-06 | **Any monitor shape**, 16:9 to 48:9 and Steam Deck, pixel-perfect: integer scaling that fills the window, no black bars |
 | (design bible) | Story, cast, realms, dog forms and Mission 1 are locked in [design-bible.md](design-bible.md) section 2 |
+
+## Done: repo audit and hygiene (2026-10-19)
+
+A full-repo audit: 22/22 headless tests pass with no script errors; the file
+header, input binding, logging, prose and credit rules all hold; CI runs the
+same test list as `run_all`; every GitHub URL points at the renamed repo.
+Fixed: `/godot/`, `*.mp4` and `*.bundle` are gitignored (230 MB sat untracked
+at the repo root, one `git add -A` away from a commit) and the engine folder
+gets a `.gdignore`. For the owner: `origin` was missing locally and GitHub
+still carries the pre-purge history (see Next up 0), and "Podunk", a locked
+design-bible name, is the original game's town.
 
 ## Done: the story names
 

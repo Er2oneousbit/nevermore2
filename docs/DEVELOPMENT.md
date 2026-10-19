@@ -17,7 +17,9 @@ comes from free libraries with licenses that allow redistribution (see
    <https://godotengine.org/download>. It's a single executable; no installer needed.
    On Windows, keep the `*_console.exe` from the same zip: it's the one to use
    from a terminal (the normal exe is a GUI app and doesn't pass output or exit
-   codes back to the shell).
+   codes back to the shell). It may live in a `godot/` folder inside the clone:
+   that folder is gitignored; add an empty `.gdignore` file to it so the editor
+   doesn't scan it.
 2. Clone this repo.
 3. Open Godot, click **Import**, pick this folder's `project.godot`.
    (First open takes a few seconds while Godot builds its `.godot/` cache.)
