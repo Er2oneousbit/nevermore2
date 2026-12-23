@@ -102,6 +102,11 @@ To prove a new check catches its bug, break the code and run the test:
 `python tools/dev/sab.py FILE OLD NEW smoke_x` replaces OLD with NEW, runs
 the test, prints its result and always restores the file.
 
+`git grep` cannot read inside `.docx` files (they are zips). To search them,
+use `python tools/dev/grep_docx.py PATTERN [PATTERN ...] [--ref REF]`; it exits 1
+on any match. The patterns are arguments so a retired name is never written into
+a tracked file.
+
 The headless renderer draws nothing, so tests check logic and structure; how
 things *look* is checked with the screenshot tour. A fix comes with a test that
 fails without it (each existing check was proven that way; see
