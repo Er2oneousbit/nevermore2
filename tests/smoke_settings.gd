@@ -45,6 +45,7 @@ func _run() -> void:
 	await _test_menus()
 	_test_window_size()
 	_test_persistence()
+	_test_corrupt_file()
 	for opt: Dictionary in Settings.SCHEMA:
 		Settings.set_value(opt["key"], opt["default"])
 	Settings.reset_tab("controls")
@@ -271,6 +272,40 @@ func _test_window_size() -> void:
 	_check(S.auto_window_size(Vector2i(800, 600)) == Vector2i(1280, 720), "auto: tiny screen -> 1280x720 minimum")
 	_check(S.resolve_window_size("1920x1080", Vector2i(3840, 2100)) == Vector2i(1920, 1080), "a fixed size that fits is kept")
 	_check(S.resolve_window_size("3840x2160", Vector2i(1920, 1040)) == Vector2i(1280, 720), "a fixed size that does not fit is clamped to auto")
+
+
+## A hand-edited or damaged settings.cfg with the wrong TYPE of value must fall
+## back to defaults, not raise script errors (audit bug: `"a" == 1` in _same).
+func _test_corrupt_file() -> void:
+	_check(Settings._same("fast", 60) == false and Settings._same(60, "fast") == false, "a string is never the same as a number")
+	_check(Settings._same(60, 60.0) == true and Settings._same("a", "a") == true, "equal numbers and equal strings still match")
+	var bad := {
+		"display": {"window_mode": 7, "max_fps": "fast", "vsync": {}},
+		"graphics": {"quality": [1], "bloom": "maybe", "brightness": [1, 2]},
+		"audio": {"volume_music": "loud", "volume_sfx": {}},
+		"gameplay": {"text_speed": "quick", "screen_shake": Vector2(1, 2), "damage_numbers": []},
+	}
+	var cfg := ConfigFile.new()
+	for section: String in bad:
+		for key: String in bad[section]:
+			cfg.set_value(section, key, bad[section][key])
+	cfg.set_value("controls", "interact", {"keys": "E", "buttons": 5})
+	cfg.save(SCRATCH)
+	Settings.path = SCRATCH
+	InputSetup.reset_to_defaults()
+	var before_keys: Array = InputSetup.bindings_of("interact")["keys"].duplicate()
+	for key: String in ["window_mode", "max_fps", "vsync", "quality", "bloom", "brightness", "volume_music", "volume_sfx",
+			"text_speed", "screen_shake", "damage_numbers"]:
+		Settings._values[key] = Settings.option(key)["default"]
+	Settings._controls.clear()
+	Settings._load()
+	Settings._apply_all()
+	for key: String in ["window_mode", "max_fps", "vsync", "quality", "bloom", "brightness", "volume_music", "volume_sfx",
+			"text_speed", "screen_shake", "damage_numbers"]:
+		_check(Settings.get_value(key) == Settings.option(key)["default"], "a wrong-typed '%s' in the file falls back to its default (got %s)" % [key, Settings.get_value(key)])
+	_check(InputSetup.bindings_of("interact")["keys"] == before_keys, "a corrupt control entry leaves the default binding")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SCRATCH))
+	Settings.path = "user://settings.cfg"
 
 
 func _test_persistence() -> void:
