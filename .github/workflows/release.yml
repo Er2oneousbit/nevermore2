@@ -80,8 +80,12 @@ jobs:
       - name: Package
         run: |
           cp LICENSE CREDITS.md tools/release/README.txt export/windows/
+          # CREDITS.md points at credits/ (per-layer artist lists, the font's OFL text);
+          # the folder is .gdignore'd, so it is not in the exported pck. The licenses need it shipped.
+          cp -r credits export/windows/credits
           cp tools/release/*.bat export/windows/
           cp LICENSE CREDITS.md tools/release/README.txt export/linux/
+          cp -r credits export/linux/credits
           cp tools/release/*.sh export/linux/
           chmod +x export/linux/*.sh
           mkdir -p dist
