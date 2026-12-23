@@ -41,6 +41,12 @@ var dog: Node2D
 var leader: Node2D
 ## Stay put is on for the partner.
 var staying := false
+## A full-screen card (the intro, the end of the slice) holds everyone: no
+## walking, talking, attacking, switching, ring menu, quick slots or map exits.
+## One flag so no input path is forgotten (Tab and E once worked on the end
+## card and let the dog walk off the map). The pause menu still works. A new
+## scene starts unfrozen (register).
+var frozen := false
 ## Revive countdowns per knocked-out member (instance id -> SceneTreeTimer).
 var _revive_timers := {}
 
@@ -57,6 +63,7 @@ func register(member: Node2D) -> void:
 		# A fresh scene starts with the kid in charge and nobody staying.
 		leader = kid
 		staying = false
+		frozen = false
 	elif member.is_in_group("dog"):
 		dog = member
 	var h: Health = member.get_node_or_null("Health")
@@ -92,7 +99,7 @@ func is_down(member: Node2D) -> bool:
 ## out, or a conversation is running).
 func switch_control() -> bool:
 	var p := partner()
-	if p == null or is_down(p) or Dialogue.is_active():
+	if p == null or is_down(p) or Dialogue.is_active() or frozen:
 		return false
 	_set_leader(p)
 	return true
@@ -229,7 +236,7 @@ func cycle_stance(member: Node2D) -> void:
 
 # -----------------------------------------------------------------------------
 func _unhandled_input(event: InputEvent) -> void:
-	if Dialogue.is_active() or members().is_empty():
+	if Dialogue.is_active() or frozen or members().is_empty():
 		return
 	if event.is_action_pressed("switch_control"):
 		switch_control()
@@ -270,6 +277,8 @@ func revive_left(member: Node2D) -> float:
 
 
 func _all_down() -> bool:
+	if members().is_empty():
+		return false  # nobody left (a scene change freed them) is not a wipe
 	for m in members():
 		if not is_down(m):
 			return false
@@ -279,6 +288,10 @@ func _all_down() -> bool:
 func _wipe() -> void:
 	wiped.emit()
 	Debug.log_info("Party knocked out; restarting the scene")
+	var scene := get_tree().current_scene
 	await get_tree().create_timer(WIPE_RESTART_SECONDS, false).timeout
-	if _all_down():
+	# Only the scene that was wiped: leaving for the title or the debug menu
+	# inside these seconds must not reload the menu under the player.
+	if _all_down() and get_tree().current_scene == scene:
+		Dialogue.cancel()  # a reload is a scene change too
 		get_tree().reload_current_scene()

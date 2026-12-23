@@ -224,6 +224,9 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
+	# The pause menu is on top: E / Enter there must not page the text behind it.
+	if PauseMenu.is_open():
+		return
 	var confirm := event.is_action_pressed("interact") or event.is_action_pressed("attack")
 	if is_showing_choices():
 		if event.is_action_pressed("move_up") or event.is_action_pressed("ui_up"):

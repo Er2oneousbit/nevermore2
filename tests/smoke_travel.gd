@@ -75,7 +75,7 @@ func _test_fresh_intro() -> void:
 	await _frames(10)
 	var street := _realm()
 	_check(street._black.visible, "a fresh street plays its intro (the black overlay is up)")
-	_check(not Party.kid.is_physics_processing(), "the kid is held during the intro")
+	_check(Party.frozen, "the party is held during the intro")
 	# The intro marks itself done when the street fades in; a later visit
 	# reads the flag. Pretend dinner is over, and load the street again.
 	GameState.set_flag(street.INTRO_FLAG)
@@ -189,7 +189,7 @@ func _test_back_to_street() -> void:
 	await _frames(30)
 	_check(not street._black.visible, "no title card or dinner on the way back")
 	_check(not Dialogue.is_active(), "no arrival conversation on the way back")
-	_check(Party.kid.is_physics_processing(), "the kid can walk straight away")
+	_check(not Party.frozen, "the kid can walk straight away")
 	_check(Clock.mode == "hold", "the street holds its clock again (mode %s)" % Clock.mode)
 	var spot := street.entry_spot("from_yard")
 	_check(Party.kid.global_position.distance_to(spot["kid"]) < 2.0, "the kid came in on the road's entry")

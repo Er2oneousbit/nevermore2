@@ -26,7 +26,12 @@ Karltron waking) into the first realm.
 0. **The rebrand, last step** (owner, 2026-10-10): the title and the story
    names are done (see "Done: the story names"). Only the git-history purge is
    left, so old commits stop carrying the previous names; it waits on the
-   owner. State on 2026-10-19 (audit): the local history is already rewritten
+   owner. State on 2026-12-23: `docs/game-design-doc.docx` was in the tree
+   from 71792ab through d2d2c5e still carrying the old names, and a text
+   search or text-replace purge cannot reach inside a .docx (a zip). The file
+   is clean on the audit branch; after the purge, verify every ref with
+   `python tools/dev/grep_docx.py <patterns> --ref <ref>` as well as `git grep`.
+   State on 2026-10-19 (audit): the local history is already rewritten
    (no commit shares a hash with GitHub), but commit 71792ab (the design doc)
    still carries the old names in its content. GitHub's `main` still has the
    old history (8 commits with the old robot name). Finishing means scrubbing
@@ -107,6 +112,40 @@ the orange shelter tag).
 | 2026-10-06 | **32 px tiles, 640x360 base view** (was 16 px / 384x216), to use the LPC library |
 | 2026-10-06 | **Any monitor shape**, 16:9 to 48:9 and Steam Deck, pixel-perfect: integer scaling that fills the window, no black bars |
 | (design bible) | Story, cast, realms, dog forms and Mission 1 are locked in [design-bible.md](design-bible.md) section 2 |
+
+## Done: audit bug fixes (2026-12-23)
+
+A second audit (code and behavior, not hygiene) found eight bugs; each was
+filed as a GitHub issue (#1 to #8) and fixed on its own commit with a test that
+fails on the old code (the fix disabled, the test run, the file restored).
+1. A conversation survived a map change (Quit to title mid-talk left the box up
+   and the next New Game could not start its dialogue; E paged the text behind
+   the pause menu): `Dialogue.cancel()` from `Travel.go`, a `cancelled` signal
+   instead of `ended`, and the box ignores input while the pause menu is open.
+2. `docs/game-design-doc.docx` still had the pre-rebrand names and the original
+   game's title. `git grep` cannot read a .docx, so the earlier "finds nothing"
+   claims skipped it. Fixed; `tools/dev/grep_docx.py` searches inside .docx
+   files (patterns are arguments). Next up 0: the working tree is clean now,
+   but commit 71792ab and GitHub's `main` still hold the old content.
+3. The release zips lacked `credits/` (the OFL text and the LPC artist lists):
+   the Package step copies it.
+4. A full-screen card only froze the kid: Tab and the dog could walk off the
+   end card, E started a talk. One `Party.frozen` flag now holds walking,
+   talking, attacks, switching, the ring menu, quick slots and map exits.
+5. A wipe's 2.5 s restart timer reloaded whatever scene was current (the debug
+   menu); it now only reloads the scene that was wiped.
+6. A rat hit while sinking into its hole stayed drawn too low.
+7. A wrong-typed value in `settings.cfg` raised script errors; bad values fall
+   back to defaults.
+8. `tools/dev/sab.py` could not find the engine; two release launchers lacked
+   the footer; a stale line in DEVELOPMENT.md.
+Tests: 22/22 headless tests pass with no script errors. Proofs: removing the
+fix makes the new checks fail (dialogue cancel, pause gate, five `Party.frozen`
+guards, the stale wipe timer, the sinking rat, the settings guards);
+`grep_docx.py --ref d2d2c5e` finds the 10 old-name hits and exits 1.
+Not fixed, for the owner: the history purge (Next up 0) and the unpushed
+commits (GitHub's `main` is still the pre-purge history). The published
+tech-demo zips still lack `credits/` until the release is run again.
 
 ## Done: repo audit and hygiene (2026-10-19)
 

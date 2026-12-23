@@ -107,7 +107,7 @@ func is_open() -> bool:
 
 ## Open on whoever you drive. False if it can't open now (talking, paused).
 func open() -> bool:
-	if is_open() or Dialogue.is_active() or PauseMenu.is_open() or get_tree().paused:
+	if is_open() or Dialogue.is_active() or PauseMenu.is_open() or get_tree().paused or Party.frozen:
 		return false
 	if not is_instance_valid(Party.leader):
 		return false
@@ -141,7 +141,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		var slot := _quick_slot_of(event)
-		if slot >= 0 and not get_tree().paused and not Dialogue.is_active() and is_instance_valid(Party.leader):
+		if slot >= 0 and not get_tree().paused and not Dialogue.is_active() and not Party.frozen and is_instance_valid(Party.leader):
 			var why := Usables.fire_slot(slot, Party.leader)
 			if not why.is_empty():
 				EventBus.notice.emit(why)

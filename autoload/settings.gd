@@ -221,7 +221,10 @@ func _load() -> void:
 	if cfg.has_section("controls"):
 		for action: String in cfg.get_section_keys("controls"):
 			var b: Variant = cfg.get_value("controls", action)
-			if b is Dictionary and InputSetup.is_rebindable(action):
+			# Lists of keys / buttons only: a corrupt entry is skipped (the
+			# default binding stays) instead of breaking set_bindings.
+			if b is Dictionary and InputSetup.is_rebindable(action) \
+					and b.get("keys", []) is Array and b.get("buttons", []) is Array:
 				_controls[action] = b
 	Debug.log_verbose("Settings loaded from %s" % path)
 
@@ -343,8 +346,14 @@ func _ensure_buses() -> void:
 func _sanitize(opt: Dictionary, value: Variant) -> Variant:
 	match opt["type"]:
 		"bool":
+			# Anything that isn't a bool or a number (a corrupt settings.cfg)
+			# is not an answer: keep the default.
+			if not (value is bool or value is int or value is float):
+				return opt["default"]
 			return bool(value)
 		"range":
+			if not (value is int or value is float) or not is_finite(float(value)):
+				return opt["default"]
 			var step: float = opt["step"]
 			var f := clampf(float(value), opt["min"], opt["max"])
 			return snappedf(f, step)
@@ -359,6 +368,10 @@ func _sanitize(opt: Dictionary, value: Variant) -> Variant:
 static func _same(a: Variant, b: Variant) -> bool:
 	if (a is float or a is int) and (b is float or b is int):
 		return absf(float(a) - float(b)) < 0.001
+	# A string against a number (a hand-edited settings.cfg) made `==` a script
+	# error; different types are simply different.
+	if typeof(a) != typeof(b):
+		return false
 	return a == b
 
 

@@ -21,6 +21,9 @@
 #           it to 0% and he's winded (walks even holding Run, the charge bar
 #           blinks) until it refills partway; the toggle setting; the dog pays
 #           a quarter as much; the AI partner pays nothing and keeps up
+#       10. A full-screen card (the end card, the intro) holds the whole party:
+#           the driven dog can't walk, and E, Tab, Q, the ring menu and quick
+#           slots do nothing (Party.frozen); a fresh scene starts unfrozen
 #
 # RUN:   godot --headless --path . --fixed-fps 60 res://tests/smoke_party.tscn
 #        Exit code 0 = PASS, 1 = FAIL.
@@ -51,6 +54,7 @@ func _run() -> void:
 	await _test_leap()
 	await _test_hud()
 	await _test_talking()
+	await _test_cards()
 	await _test_hd()
 	await _test_running()
 	await _test_idle()
@@ -369,6 +373,89 @@ func _test_hud() -> void:
 	_check(not kid_label.get_global_rect().intersects(dog_label.get_global_rect()), "and don't overlap")
 	_check(kid_label.get_global_rect().position.x < dog_label.get_global_rect().position.x, "the kid on the left, the dog on the right")
 	arena.queue_free()
+	await _frames(2)
+
+
+## A full-screen card holds the whole party (audit bug: on the end card Tab
+## switched to the dog, who could walk off the map, and E started a talk).
+func _test_cards() -> void:
+	# Phase A: the dog is driven when the end card comes up.
+	var lot: Node = load("res://realms/podunk/rufflestein_lot.tscn").instantiate()
+	lot.skip_intro = true
+	add_child(lot)
+	await _frames(10)
+	var kid: Kid = lot.get_node("World/Kid")
+	var dog: Dog = lot.get_node("World/Dog")
+	Party.switch_control()
+	await _frames(4)
+	_check(Party.leader == dog, "cards: the dog is driven before the card")
+	lot._end_slice()  # the card: fades to black, then waits (the lot is freed before it ends)
+	_check(Party.frozen, "the end card freezes the party")
+	var spot := dog.global_position
+	Input.action_press("move_right")
+	await _frames(30)
+	Input.action_release("move_right")
+	_check(dog.global_position.distance_to(spot) < 3.0, "the driven dog can not walk during the card (moved %.0f px)" % dog.global_position.distance_to(spot))
+	_tap("switch_control")
+	await _frames(3)
+	_check(Party.leader == dog and not Party.switch_control(), "Tab does nothing on the card")
+	lot.free()
+	await _frames(2)
+	# Phase B: the kid is driven, Maya is in reach: E must not talk.
+	lot = load("res://realms/podunk/rufflestein_lot.tscn").instantiate()
+	lot.skip_intro = true
+	add_child(lot)
+	await _frames(10)
+	kid = lot.get_node("World/Kid")
+	var maya: Npc = null
+	for n in get_tree().get_nodes_in_group("npc"):
+		if n.character_id == "MAYA":
+			maya = n
+	kid.global_position = maya.global_position + Vector2(30, 0)
+	kid.facing = Vector2.LEFT
+	await _frames(4)
+	_check(Interaction.current_target() == maya, "cards: before the card Maya is in reach")
+	lot._end_slice()
+	await _frames(4)
+	_check(Interaction.current_target() == null, "on the card nobody is in reach")
+	_tap("interact")
+	await _frames(14)
+	_check(not Dialogue.is_active(), "E does not start a conversation on the card")
+	_tap("switch_control")
+	await _frames(3)
+	_check(Party.leader == kid, "Tab does not hand control to the dog")
+	_tap("partner_stay")
+	await _frames(3)
+	_check(not Party.staying, "Stay put (Q) does nothing on the card")
+	_tap("ring_menu")
+	await _frames(3)
+	_check(not RingMenu.is_open(), "the ring menu does not open on the card")
+	if RingMenu.is_open():
+		RingMenu.close()
+	GameState.quick_slots = ["item:apple", "", "", ""]
+	GameState.add_item("apple", 1)  # (the lot hands out some too: compare with before)
+	var apples := GameState.item_count("apple")
+	kid.health.set_hp(1)  # hurt, so an apple would really be used
+	_tap("quick_1")
+	await _frames(3)
+	_check(GameState.item_count("apple") == apples and kid.health.hp == 1,
+			"quick slots do nothing on the card (apples %d -> %d, hp %d)" % [apples, GameState.item_count("apple"), kid.health.hp])
+	GameState.quick_slots = ["", "", "", ""]
+	lot.free()
+	await _frames(2)
+	# Phase C: the real intro holds the party, and lets go at the end.
+	lot = load("res://realms/podunk/rufflestein_lot.tscn").instantiate()
+	add_child(lot)  # skip_intro stays false: the title card plays
+	await _frames(10)
+	_check(Party.frozen, "the intro's cards freeze the party")
+	lot.free()
+	await _frames(2)
+	lot = load("res://realms/podunk/rufflestein_lot.tscn").instantiate()
+	lot.skip_intro = true
+	add_child(lot)
+	await _frames(10)
+	_check(not Party.frozen, "a fresh scene starts unfrozen")
+	lot.free()
 	await _frames(2)
 
 

@@ -46,6 +46,6 @@ func _physics_process(_delta: float) -> void:
 	if not armed:
 		armed = hit.is_empty()
 		return
-	if hit.is_empty() or Travel.busy or Dialogue.is_active() or Party.is_down(who) or get_tree().paused:
+	if hit.is_empty() or Travel.busy or Party.frozen or Dialogue.is_active() or Party.is_down(who) or get_tree().paused:
 		return
 	Travel.go(hit["to"], hit["entry"])

@@ -20,6 +20,8 @@
 #        6. Talking wins over attacking on the shared button
 #        7. HD-2D: rats are mirrored in 3D, and effects land at the same screen
 #           spot in both views
+#        8. A rat hit while it sinks into its hole stands back up (no sprite
+#           left drawn too low)
 #
 # RUN:   godot --headless --path . --fixed-fps 60 res://tests/smoke_combat.tscn
 #        Exit code 0 = PASS, 1 = FAIL.
@@ -53,6 +55,7 @@ func _run() -> void:
 	_test_difficulty()
 	await _test_swing()
 	await _test_enemy_behavior()
+	await _test_hit_while_sinking()
 	await _test_skeleton()
 	await _test_bat()
 	await _test_talk_beats_attack()
@@ -204,6 +207,29 @@ func _test_enemy_behavior() -> void:
 	_check(near.state == Enemy.State.DEAD, "a rat at 0 HP dies")
 	await _wait(2.0)
 	_check(not is_instance_valid(near), "a dead rat is removed after its death animation")
+	arena.queue_free()
+	await _frames(2)
+
+
+## A rat hit while it sinks into its hole must stand back up (audit bug: the
+## sprite stayed drawn about 9 px too low).
+func _test_hit_while_sinking() -> void:
+	var arena := await _load(ARENA)
+	var kid: Kid = arena.get_node("World/Kid")
+	var dog: Dog = arena.get_node("World/Dog")
+	_clear_enemies()
+	kid.set_physics_process(false)
+	dog.set_physics_process(false)
+	var rat := _add_rat(arena, kid.global_position + Vector2(600, 0))
+	await _frames(4)
+	var rest: Vector2 = rat._sprite.offset
+	rat.begin_leave("burrow", rat.global_position)  # already at the hole: it sinks in place
+	await _wait(0.35)
+	_check(rat._sprite.offset.y > rest.y + 3.0, "the rat is sinking into its hole (offset %s, rest %s)" % [rat._sprite.offset, rest])
+	var hurtbox: Hurtbox = rat.get_node("Hurtbox")
+	hurtbox.receive(HitInfo.make(1.0, rat.global_position + Vector2(5, 0), rat.global_position, 10.0, "player", kid))
+	await _wait(1.0)
+	_check(rat._sprite.offset.is_equal_approx(rest), "hit mid-sink, it stands back up (offset %s, rest %s)" % [rat._sprite.offset, rest])
 	arena.queue_free()
 	await _frames(2)
 

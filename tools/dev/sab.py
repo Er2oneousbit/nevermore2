@@ -11,8 +11,9 @@ USAGE: python tools/dev/sab.py FILE OLD NEW TEST [--label TEXT]
          python tools/dev/sab.py systems/items/nose.gd \
              "const NEAR_LEADER := 180.0" "const NEAR_LEADER := 9999.0" smoke_items
        OLD/NEW may span lines (quote them). TEST is the scene name in tests/.
-       Godot: $GODOT, else ../godot/Godot_v4.7.2-stable_win64_console.exe
-       next to the repo, else `godot` on PATH.
+       Godot: $GODOT, else godot/Godot_v4.7.2-stable_win64_console.exe inside
+       the repo (gitignored; from a git worktree, the main checkout's copy),
+       else `godot` on PATH.
 
 Written with help from Claude (Anthropic) via Claude Code.
 Made with love from your friendly hacker - er2oneousbit
@@ -29,9 +30,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 def godot():
     if os.environ.get("GODOT"):
         return os.environ["GODOT"]
-    local = os.path.join(os.path.dirname(ROOT), "godot", "Godot_v4.7.2-stable_win64_console.exe")
-    if os.path.isfile(local):
-        return local
+    # The engine copy lives INSIDE the repo (gitignored), not next to it. A git
+    # worktree has no copy of its own: look in the main checkout too.
+    exe = os.path.join("godot", "Godot_v4.7.2-stable_win64_console.exe")
+    homes = [ROOT]
+    try:
+        common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT,
+                                capture_output=True, text=True, check=True).stdout.strip()
+        homes.append(os.path.dirname(common))
+    except (OSError, subprocess.CalledProcessError):
+        pass  # not a git checkout: fine, PATH is next
+    for home in homes:
+        local = os.path.join(home, exe)
+        if os.path.isfile(local):
+            return local
     return shutil.which("godot") or sys.exit("ERROR: Godot not found; set GODOT")
 
 

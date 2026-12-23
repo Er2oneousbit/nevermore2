@@ -106,7 +106,7 @@ FEEDBACK AND BUGS
 -----------------
 https://github.com/Er2oneousbit/nevermore2/issues
 
-Credits for every artist and license: CREDITS.md (in this folder).
+Credits for every artist and license: CREDITS.md and the credits folder (both in this folder).
 Code: MIT License (LICENSE). Art keeps its own licenses (see CREDITS.md).
 
 Made with love from your friendly hacker - er2oneousbit

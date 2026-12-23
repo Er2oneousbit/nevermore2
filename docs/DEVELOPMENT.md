@@ -102,6 +102,11 @@ To prove a new check catches its bug, break the code and run the test:
 `python tools/dev/sab.py FILE OLD NEW smoke_x` replaces OLD with NEW, runs
 the test, prints its result and always restores the file.
 
+`git grep` cannot read inside `.docx` files (they are zips). To search them,
+use `python tools/dev/grep_docx.py PATTERN [PATTERN ...] [--ref REF]`; it exits 1
+on any match. The patterns are arguments so a retired name is never written into
+a tracked file.
+
 The headless renderer draws nothing, so tests check logic and structure; how
 things *look* is checked with the screenshot tour. A fix comes with a test that
 fails without it (each existing check was proven that way; see
@@ -179,8 +184,13 @@ a character file. Proper nouns go in `data/names.json`, never in the script text
   letter, or a `DialogueTrigger` node.
 * **Scene commands** (`@time`, `@end_slice`, ...) are handled by the scene's
   script, connected to `Dialogue.command`.
-* **Exports:** `.dlg` files aren't a Godot resource type, so when export presets
-  are added, include `*.dlg` in the export's resource filter.
+* **A map change drops the conversation:** `Travel.go` calls `Dialogue.cancel()`
+  (so does a wipe's restart). It emits `Dialogue.cancelled` and
+  `EventBus.dialogue_ended` (the HUD comes back) but never `Dialogue.ended`:
+  scene code that does `await Dialogue.ended` must not resume on a scene that is
+  going away. The text box ignores input while the pause menu is open.
+* **Exports:** `.dlg` files aren't a Godot resource type, so both export presets
+  list `*.dlg` in `include_filter` (`export_presets.cfg`). Keep it there.
 
 ## Combat
 
@@ -220,6 +230,11 @@ a character file. Proper nouns go in `data/names.json`, never in the script text
   actor's `move_speed` (walk), `run_speed`, `run_charge_drain` (levels per
   second). Tests that drive the kid somewhere move at the walk speed unless
   they hold `run`, and holding it empties his charge.
+* **`Party.frozen`** holds the whole party while a full-screen card is up (the
+  prologue's intro and end card set it; a new scene starts unfrozen). It stops
+  walking, talking, attacks, switching, Stay put, the ring menu, quick slots and
+  map exits; the pause menu still works. **Any new player-input path must check
+  it** (the kid-only freeze it replaced let Tab and E through).
 * In a test that measures one member's attack, freeze the other
   (`set_physics_process(false)`): the AI partner on Offensive joins any fight.
 

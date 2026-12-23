@@ -202,7 +202,7 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(Vector2.ZERO, acceleration * delta)
 		move_and_slide()
 		return
-	if Travel.busy:
+	if Travel.busy or Party.frozen:
 		# Walking to the next map: stand still until the fade-in ends.
 		velocity = Vector2.ZERO
 		_update_animation(delta)
@@ -272,7 +272,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_warp_dog") and not controlled:
 		warp_to_target()
 		return
-	if not controlled or Dialogue.is_active():
+	if not controlled or Dialogue.is_active() or Party.frozen:
 		return
 	# Interact and attack share gamepad A: digging wins on a smelled spot.
 	if event.is_action_pressed("interact") and Interaction.try_interact():
