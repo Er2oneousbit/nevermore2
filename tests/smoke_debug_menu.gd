@@ -42,7 +42,7 @@ func _run() -> void:
 	get_tree().root.add_child(holder)
 	get_tree().current_scene = holder
 	_test_pure()
-	for leg: Callable in [_test_build, _test_yard, _test_back, _test_street_flags, _test_slice_end]:
+	for leg: Callable in [_test_build, _test_yard, _test_back, _test_stale_wipe, _test_street_flags, _test_slice_end]:
 		await leg.call()
 		if not _failures.is_empty():
 			break
@@ -107,6 +107,26 @@ func _test_back() -> void:
 	_check(get_viewport().gui_get_focus_owner() == menu.map_buttons["yard"], "back from the pause menu: the cursor is on the last choice")
 	_check(menu.selected_time() == "night" and menu.selected_difficulty() == "hard", "and the options remember night + hard")
 	_check(not get_tree().paused, "the tree is unpaused")
+
+
+## A wipe starts a 2.5 s restart timer. Leaving for the debug menu inside it
+## must not reload the menu (audit bug: _all_down() is true for an empty party).
+func _test_stale_wipe() -> void:
+	_menu().map_buttons["arena"].pressed.emit()
+	await _arrive(ARENA)
+	for m: Node2D in [Party.kid, Party.dog]:
+		var h: Health = m.get_node("Health")
+		h.take_hit(HitInfo.make(99999.0, Vector2.ZERO, Vector2.ONE, 0.0, "enemy"))
+	_check(Party._all_down(), "both are knocked out: a wipe has started")
+	PauseMenu.open()
+	PauseMenu.back_to_debug_menu()
+	await _arrive(DebugMenu.SCENE)
+	var id := get_tree().current_scene.get_instance_id()
+	for i in ceili((Party.WIPE_RESTART_SECONDS + 1.0) * 60.0):
+		await get_tree().physics_frame
+	var scene := get_tree().current_scene
+	_check(scene != null and scene.get_instance_id() == id and scene.scene_file_path == DebugMenu.SCENE,
+			"the stale wipe timer left the debug menu alone")
 
 
 func _test_street_flags() -> void:

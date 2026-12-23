@@ -277,6 +277,8 @@ func revive_left(member: Node2D) -> float:
 
 
 func _all_down() -> bool:
+	if members().is_empty():
+		return false  # nobody left (a scene change freed them) is not a wipe
 	for m in members():
 		if not is_down(m):
 			return false
@@ -286,6 +288,9 @@ func _all_down() -> bool:
 func _wipe() -> void:
 	wiped.emit()
 	Debug.log_info("Party knocked out; restarting the scene")
+	var scene := get_tree().current_scene
 	await get_tree().create_timer(WIPE_RESTART_SECONDS, false).timeout
-	if _all_down():
+	# Only the scene that was wiped: leaving for the title or the debug menu
+	# inside these seconds must not reload the menu under the player.
+	if _all_down() and get_tree().current_scene == scene:
 		get_tree().reload_current_scene()
