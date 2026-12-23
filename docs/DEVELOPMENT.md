@@ -184,8 +184,8 @@ a character file. Proper nouns go in `data/names.json`, never in the script text
   letter, or a `DialogueTrigger` node.
 * **Scene commands** (`@time`, `@end_slice`, ...) are handled by the scene's
   script, connected to `Dialogue.command`.
-* **Exports:** `.dlg` files aren't a Godot resource type, so when export presets
-  are added, include `*.dlg` in the export's resource filter.
+* **Exports:** `.dlg` files aren't a Godot resource type, so both export presets
+  list `*.dlg` in `include_filter` (`export_presets.cfg`). Keep it there.
 
 ## Combat
 
