@@ -93,6 +93,7 @@ func _run() -> void:
 	await _test_menu_after_menu()
 	await _test_npc_talk()
 	await _test_hd_talk()
+	await _test_cancel()
 	if _failures.is_empty():
 		print("[TEST] PASS  smoke_dialogue")
 		get_tree().quit(0)
@@ -401,6 +402,43 @@ func _test_hd_talk() -> void:
 
 
 # -----------------------------------------------------------------------------
+## A conversation must not survive a map change, and the pause menu must hold
+## the text still (audit bug: Quit to title mid-conversation left the box up
+## and the next New Game could not start its dialogue).
+func _test_cancel() -> void:
+	# Travel.go changes the CURRENT scene: hand that role to a holder, so this
+	# test node (and its checks) survives the swap.
+	var holder := Node.new()
+	holder.name = "Holder"
+	get_tree().root.add_child(holder)
+	get_tree().current_scene = holder
+	var prologue := "res://data/dialogue/prologue.dlg"
+	Settings.set_value("text_speed", 0.0)
+	_check(Dialogue.start(prologue, "maya"), "cancel test: a conversation starts")
+	await _frames(14)  # past the open guard
+	var line := Dialogue.get_box().current_text()
+	PauseMenu.blocked = false
+	PauseMenu.open()
+	for i in 3:
+		_tap("interact")
+		await _frames(2)
+	_check(Dialogue.is_active() and Dialogue.get_box().current_text() == line,
+			"the text holds still behind the pause menu (was '%s', now '%s')" % [line, Dialogue.get_box().current_text()])
+	PauseMenu.close()
+	var dropped := []
+	Dialogue.cancelled.connect(func(n: String) -> void: dropped.append(n))
+	var ended := []
+	Dialogue.ended.connect(func(n: String) -> void: ended.append(n))
+	Travel.go(TitleScreen.SCENE, "", false)  # not awaited: we wait for `finished`
+	await Travel.finished
+	_check(not Dialogue.is_active(), "a map change drops the running conversation")
+	_check(not Dialogue.get_box().visible, "and the text box is gone on the new scene")
+	_check(dropped == ["maya"] and ended.is_empty(), "it says 'cancelled', never 'ended' (%s / %s)" % [dropped, ended])
+	_check(Dialogue.start(prologue, "maya"), "and the next New Game's conversation can start")
+	Dialogue.cancel()
+	PauseMenu.blocked = false
+
+
 func _runner() -> DialogueRunner:
 	var r := DialogueRunner.new()
 	r.get_flag = func(f: String) -> Variant: return _flags.get(f, false)

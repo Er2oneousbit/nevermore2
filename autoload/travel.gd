@@ -92,6 +92,7 @@ func go(scene_path: String, entry := "", carry := true) -> bool:
 		Debug.log_error("Travel: no scene %s" % scene_path)
 		return false
 	busy = true
+	Dialogue.cancel()  # no conversation survives a map change
 	_carry = snapshot() if carry else {}
 	last_carry = _carry.duplicate()
 	pending_entry = entry

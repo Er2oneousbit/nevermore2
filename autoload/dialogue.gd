@@ -10,6 +10,7 @@
 #
 # SIGNALS (also mirrored on EventBus as dialogue_started / dialogue_ended):
 #   started(node), ended(node), command(name, args) for scene @commands
+#   cancelled(node): the conversation was dropped (a map change), see cancel()
 #
 # Written with help from Claude (Anthropic) via Claude Code.
 # Made with ❤️ from your friendly hacker - er2oneousbit
@@ -18,6 +19,10 @@ extends Node
 
 signal started(node_name: String)
 signal ended(node_name: String)
+## A conversation was dropped, not finished (see cancel). Not `ended` on
+## purpose: scene code that does `await Dialogue.ended` (the prologue's intro,
+## the end card) must not carry on into a scene that is going away.
+signal cancelled(node_name: String)
 ## A scene @command from the script (@time night 3, @fade out, ...).
 signal command(command_name: String, args: PackedStringArray)
 
@@ -122,6 +127,23 @@ func _on_choice(index: int) -> void:
 		return
 	_runner.choose(index)
 	_on_advance()
+
+
+## Drop whatever conversation is running, without finishing it. Travel.go calls
+## this before a scene change: a conversation that survived one left the text
+## box up on the title screen and made the next New Game's dialogue.start fail
+## (it refuses while `_active`). The HUD still hears EventBus.dialogue_ended
+## (it must come back), but `ended` is not emitted: see `cancelled`.
+func cancel() -> void:
+	if not _active:
+		return
+	_box.hide_box()
+	_active = false
+	var dropped := _node
+	speaker_node = null
+	cancelled.emit(dropped)
+	EventBus.dialogue_ended.emit(dropped)
+	Debug.log_verbose("Dialogue cancelled: %s" % dropped)
 
 
 func _finish() -> void:
