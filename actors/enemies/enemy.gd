@@ -303,6 +303,9 @@ func on_hit(info: HitInfo, _dealt: int) -> void:
 		_sound(data.sound_hurt)
 	if data.flies:
 		_timer = maxf(_timer, 0.8)  # a hit bat backs off a moment before it dives again
+	# Hit while sinking into its hole (LEAVE "burrow" lowers the sprite): it
+	# comes back up at once. Nothing else resets the offset, so it stayed low.
+	_sprite.offset = _base_offset + Vector2(0, -height)
 	state = State.HURT
 	_timer = maxf(info.stagger, 0.12)
 
