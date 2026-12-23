@@ -382,8 +382,9 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 		move_and_slide()
 		return
-	if Travel.busy:
-		# Walking to the next map (fade, scene change): stand still, face
+	if Travel.busy or Party.frozen:
+		# Walking to the next map (fade, scene change), or a full-screen card
+		# holds the party (Party.frozen): stand still, face
 		# where the entry says. The charge waits too.
 		velocity = Vector2.ZERO
 		_update_animation()
@@ -453,7 +454,7 @@ func _steer(want: Vector2, delta: float) -> Vector2:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Dialogue.is_active():
+	if Dialogue.is_active() or Party.frozen:
 		return
 	if not controlled:
 		return

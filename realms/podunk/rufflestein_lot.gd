@@ -103,7 +103,7 @@ func _ready() -> void:
 
 ## Title card, dinner over black, then fade in on the street.
 func _play_intro() -> void:
-	_kid.set_physics_process(false)
+	Party.frozen = true  # the cards and the dinner hold everyone (see Party.frozen)
 	Audio.play_music("home", 0.0)
 	Audio.set_ambience("")  # dinner is indoors
 	await _show_card(Names.text("town") + ".  October 2025.", 2.5)
@@ -117,7 +117,7 @@ func _play_intro() -> void:
 	fade.tween_property(_black, "modulate:a", 0.0, 1.5)
 	await fade.finished
 	_black.visible = false
-	_kid.set_physics_process(true)
+	Party.frozen = false
 	GameState.set_flag(INTRO_FLAG)
 	Dialogue.start(DIALOGUE, "lot_arrive")
 
@@ -138,7 +138,7 @@ func _on_command(command_name: String, args: PackedStringArray) -> void:
 func _end_slice() -> void:
 	if Dialogue.is_active():
 		await Dialogue.ended
-	_kid.set_physics_process(false)
+	Party.frozen = true  # the party can not walk off (or talk) during the end card
 	_black.visible = true
 	_black.modulate.a = 0.0
 	var fade := create_tween()

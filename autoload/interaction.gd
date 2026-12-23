@@ -43,7 +43,7 @@ func try_interact() -> bool:
 func _physics_process(_delta: float) -> void:
 	var best: Node2D = null
 	var who := Party.leader
-	if is_instance_valid(who) and who.get("controlled") and not Dialogue.is_active():
+	if is_instance_valid(who) and who.get("controlled") and not Dialogue.is_active() and not Party.frozen:
 		var best_score := INF
 		for n in get_tree().get_nodes_in_group("interactable"):
 			var node := n as Node2D
