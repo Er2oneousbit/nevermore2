@@ -24,6 +24,9 @@
 #           reads past the end (it crashed: "Out of bounds get index '2'")
 #        5. The same in the HD-2D view (where the 2D World is hidden): Maya
 #           is still talkable and drawn in 3D
+#        6. A map change cancels a running conversation (`cancelled`, never
+#           `ended`; the box goes, the next dialogue can start), and the text
+#           holds still behind the pause menu
 #
 # RUN:   godot --headless --path . --fixed-fps 60 res://tests/smoke_dialogue.tscn
 #        Exit code 0 = PASS, 1 = FAIL.

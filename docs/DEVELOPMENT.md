@@ -184,6 +184,11 @@ a character file. Proper nouns go in `data/names.json`, never in the script text
   letter, or a `DialogueTrigger` node.
 * **Scene commands** (`@time`, `@end_slice`, ...) are handled by the scene's
   script, connected to `Dialogue.command`.
+* **A map change drops the conversation:** `Travel.go` calls `Dialogue.cancel()`
+  (so does a wipe's restart). It emits `Dialogue.cancelled` and
+  `EventBus.dialogue_ended` (the HUD comes back) but never `Dialogue.ended`:
+  scene code that does `await Dialogue.ended` must not resume on a scene that is
+  going away. The text box ignores input while the pause menu is open.
 * **Exports:** `.dlg` files aren't a Godot resource type, so both export presets
   list `*.dlg` in `include_filter` (`export_presets.cfg`). Keep it there.
 
@@ -225,6 +230,11 @@ a character file. Proper nouns go in `data/names.json`, never in the script text
   actor's `move_speed` (walk), `run_speed`, `run_charge_drain` (levels per
   second). Tests that drive the kid somewhere move at the walk speed unless
   they hold `run`, and holding it empties his charge.
+* **`Party.frozen`** holds the whole party while a full-screen card is up (the
+  prologue's intro and end card set it; a new scene starts unfrozen). It stops
+  walking, talking, attacks, switching, Stay put, the ring menu, quick slots and
+  map exits; the pause menu still works. **Any new player-input path must check
+  it** (the kid-only freeze it replaced let Tab and E through).
 * In a test that measures one member's attack, freeze the other
   (`set_physics_process(false)`): the AI partner on Offensive joins any fight.
 

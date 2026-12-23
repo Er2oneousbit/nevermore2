@@ -16,6 +16,9 @@
 #        7. Menus: Esc pauses and opens the menu, Settings opens with its tabs,
 #           left/right changes a value, a binding slot takes the next key,
 #           closing unpauses
+#        8. A settings.cfg with wrong-typed values (a string for a number, an
+#           array for a range, a corrupt control entry) falls back to defaults
+#           with no script errors
 #
 # RUN:   godot --headless --path . --fixed-fps 60 res://tests/smoke_settings.tscn
 #

@@ -21,6 +21,9 @@
 #           it to 0% and he's winded (walks even holding Run, the charge bar
 #           blinks) until it refills partway; the toggle setting; the dog pays
 #           a quarter as much; the AI partner pays nothing and keeps up
+#       10. A full-screen card (the end card, the intro) holds the whole party:
+#           the driven dog can't walk, and E, Tab, Q, the ring menu and quick
+#           slots do nothing (Party.frozen); a fresh scene starts unfrozen
 #
 # RUN:   godot --headless --path . --fixed-fps 60 res://tests/smoke_party.tscn
 #        Exit code 0 = PASS, 1 = FAIL.
@@ -421,6 +424,9 @@ func _test_cards() -> void:
 	_tap("switch_control")
 	await _frames(3)
 	_check(Party.leader == kid, "Tab does not hand control to the dog")
+	_tap("partner_stay")
+	await _frames(3)
+	_check(not Party.staying, "Stay put (Q) does nothing on the card")
 	_tap("ring_menu")
 	await _frames(3)
 	_check(not RingMenu.is_open(), "the ring menu does not open on the card")

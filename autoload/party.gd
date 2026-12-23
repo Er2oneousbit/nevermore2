@@ -293,4 +293,5 @@ func _wipe() -> void:
 	# Only the scene that was wiped: leaving for the title or the debug menu
 	# inside these seconds must not reload the menu under the player.
 	if _all_down() and get_tree().current_scene == scene:
+		Dialogue.cancel()  # a reload is a scene change too
 		get_tree().reload_current_scene()

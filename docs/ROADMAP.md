@@ -26,7 +26,12 @@ Karltron waking) into the first realm.
 0. **The rebrand, last step** (owner, 2026-10-10): the title and the story
    names are done (see "Done: the story names"). Only the git-history purge is
    left, so old commits stop carrying the previous names; it waits on the
-   owner. State on 2026-10-19 (audit): the local history is already rewritten
+   owner. State on 2026-12-23: `docs/game-design-doc.docx` was in the tree
+   from 71792ab through d2d2c5e still carrying the old names, and a text
+   search or text-replace purge cannot reach inside a .docx (a zip). The file
+   is clean on the audit branch; after the purge, verify every ref with
+   `python tools/dev/grep_docx.py <patterns> --ref <ref>` as well as `git grep`.
+   State on 2026-10-19 (audit): the local history is already rewritten
    (no commit shares a hash with GitHub), but commit 71792ab (the design doc)
    still carries the old names in its content. GitHub's `main` still has the
    old history (8 commits with the old robot name). Finishing means scrubbing
@@ -134,8 +139,13 @@ fails on the old code (the fix disabled, the test run, the file restored).
    back to defaults.
 8. `tools/dev/sab.py` could not find the engine; two release launchers lacked
    the footer; a stale line in DEVELOPMENT.md.
+Tests: 22/22 headless tests pass with no script errors. Proofs: removing the
+fix makes the new checks fail (dialogue cancel, pause gate, five `Party.frozen`
+guards, the stale wipe timer, the sinking rat, the settings guards);
+`grep_docx.py --ref d2d2c5e` finds the 10 old-name hits and exits 1.
 Not fixed, for the owner: the history purge (Next up 0) and the unpushed
-commits (GitHub's `main` is still the pre-purge history).
+commits (GitHub's `main` is still the pre-purge history). The published
+tech-demo zips still lack `credits/` until the release is run again.
 
 ## Done: repo audit and hygiene (2026-10-19)
 

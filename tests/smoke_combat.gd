@@ -20,6 +20,8 @@
 #        6. Talking wins over attacking on the shared button
 #        7. HD-2D: rats are mirrored in 3D, and effects land at the same screen
 #           spot in both views
+#        8. A rat hit while it sinks into its hole stands back up (no sprite
+#           left drawn too low)
 #
 # RUN:   godot --headless --path . --fixed-fps 60 res://tests/smoke_combat.tscn
 #        Exit code 0 = PASS, 1 = FAIL.

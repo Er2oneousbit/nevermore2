@@ -200,7 +200,9 @@ Npc.interact() / DialogueTrigger ──> Dialogue.start(file, node)
 * **While someone talks** the kid ignores movement (it reads
   `Dialogue.is_active()`), the HUD hides, and the box takes interact/attack and
   up/down. The box's open guard and typing use game time, never the wall clock,
-  so they behave the same at any frame rate and in headless tests.
+  so they behave the same at any frame rate and in headless tests. A map change
+  cancels a running conversation (`Dialogue.cancel()`: `cancelled`, not
+  `ended`), and the box ignores input behind the pause menu.
 * **Interaction** (autoload) picks the nearest node in group `interactable`
   within reach and not behind the kid; the HUD shows its `interact_label()`.
   It checks each node's *own* visibility: in HD-2D mode the 2D World is hidden
@@ -231,8 +233,9 @@ attack pressed -> Kid.attack(): ChargeMeter.spend() -> [multiplier, level]
   pass through `Difficulty`. It wakes by distance from the party, never by
   being on screen (ultrawide players must not wake more enemies).
 * **Party** (autoload) knows the kid and the dog; a knocked-out member gets back
-  up after 8 s with 30% HP, both down restarts the scene. Control switching,
-  Stay put and stances come next (phase B).
+  up after 8 s with 30% HP, both down restarts the scene (only the scene that
+  was wiped). Control switching, Stay put and stances are in; `Party.frozen`
+  holds everyone during a full-screen card (every input path checks it).
 * **HD-2D**: enemies are `hd_actor`s; HdView picks up actors that appear after
   load (every 0.2 s) and drops them when they leave. Hit flashes and the orange
   telegraph mirror through `modulate`. Keep sprite colors at or below 1.0:

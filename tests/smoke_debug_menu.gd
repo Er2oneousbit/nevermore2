@@ -14,6 +14,7 @@
 #           sets it, the arena entry loads the arena
 #        6. the end of the prologue slice waits on its card, then fades to
 #           the title screen (the wait is shortened here from 10 s)
+#        7. a wipe's restart timer does not reload the debug menu you left to
 #
 # RUN:   godot --headless --path . --audio-driver Dummy --fixed-fps 60 res://tests/smoke_debug_menu.tscn
 #        Exit code 0 = PASS, 1 = FAIL.
