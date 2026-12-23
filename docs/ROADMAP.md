@@ -29,10 +29,11 @@ Karltron waking) into the first realm.
    the clean one, the lot's old file names are gone from old commits, and
    GitHub's `main` was replaced by a force-push, so it matches the local one.
    Commit hashes from before that date no longer exist on `main`.
-   Left, for the owner: the 11 old feature branches and the `tech-demo` tag on
-   GitHub, and the local feature branches (`title-estate` too), still sit on
-   the old history. Delete or rewrite them; do not merge one into `main`
-   as it is, that brings the old history back.
+   The 11 old feature branches on GitHub are deleted, and the `tech-demo` tag
+   and its download were rebuilt from the clean `main` the same day.
+   Left, for the owner: the local feature branches (`title-estate` too) still
+   sit on the old history. Delete or rewrite them; do not merge one into
+   `main` as it is, that brings the old history back.
    To check a ref, use `python tools/dev/grep_docx.py <patterns> --ref <ref>`
    as well as `git grep`: a text search cannot reach inside a .docx (a zip),
    and it does not look at file names.
@@ -141,8 +142,8 @@ fix makes the new checks fail (dialogue cancel, pause gate, five `Party.frozen`
 guards, the stale wipe timer, the sinking rat, the settings guards);
 `grep_docx.py` found the 10 old-name hits in the commit before the fix (that
 version of the file has since been purged from the history).
-Not fixed, for the owner: the published tech-demo zips still lack `credits/`
-until the release is run again.
+The tech demo was released again on 2026-12-23 with these fixes; both
+published packages were downloaded and contain all of `credits/`.
 
 ## Done: repo audit and hygiene (2026-10-19)
 

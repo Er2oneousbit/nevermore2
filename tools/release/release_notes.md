@@ -2,11 +2,25 @@
 as they get built, and this release is updated in place as they're polished.
 The story, the realms and the real content come later.
 
-## New in this update (v0.7)
+## New in this update (December 2026)
+
+* **The story has its own names now**: Karltron the butler android, Professor
+  Rufflestein and his mansion, and the dream world of Nevermore
+* **Bug fixes**:
+  * Quitting to the title in the middle of a conversation no longer breaks the
+    next New Game, and the text waits while the pause menu is open
+  * The kid and the dog both hold still while the intro or the end card is up
+  * Leaving for the debug menu after both are knocked out no longer reloads it
+  * Rats hit while sinking into their holes no longer stay drawn too low
+  * A damaged settings file falls back to the defaults
+* **Full credits in the download**: the `credits` folder has the artist lists
+  and the font's license
+
+### Earlier (v0.7)
 
 * **The game is now *Mystery of Nevermore: Return to the Dream***: a new title
   on the title screen, a renamed `Nevermore2` exe and downloads, and no more
-  wording that points at another game. The story's own names come later
+  wording that points at another game
 
 ### Earlier (v0.6)
 
