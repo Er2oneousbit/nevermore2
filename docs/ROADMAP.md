@@ -24,21 +24,18 @@ Karltron waking) into the first realm.
 ## Next up (suggested order)
 
 0. **The rebrand, last step** (owner, 2026-10-10): the title and the story
-   names are done (see "Done: the story names"). Only the git-history purge is
-   left, so old commits stop carrying the previous names; it waits on the
-   owner. State on 2026-12-23: `docs/game-design-doc.docx` was in the tree
-   from 71792ab through d2d2c5e still carrying the old names, and a text
-   search or text-replace purge cannot reach inside a .docx (a zip). The file
-   is clean on the audit branch; after the purge, verify every ref with
-   `python tools/dev/grep_docx.py <patterns> --ref <ref>` as well as `git grep`.
-   State on 2026-10-19 (audit): the local history is already rewritten
-   (no commit shares a hash with GitHub), but commit 71792ab (the design doc)
-   still carries the old names in its content. GitHub's `main` still has the
-   old history (8 commits with the old robot name). Finishing means scrubbing
-   that commit, then a force-push of `main` and the branches. `origin` had
-   been removed locally; the audit re-added it (fetch only, nothing pushed).
-   GitHub's tree also still holds the game design doc template `.docx` at the
-   root, which the local history no longer has; the force-push drops it.
+   names are done (see "Done: the story names"). The history of `main` was
+   purged on 2026-12-23: every version of `docs/game-design-doc.docx` in it is
+   the clean one, the lot's old file names are gone from old commits, and
+   GitHub's `main` was replaced by a force-push, so it matches the local one.
+   Commit hashes from before that date no longer exist on `main`.
+   Left, for the owner: the 11 old feature branches and the `tech-demo` tag on
+   GitHub, and the local feature branches (`title-estate` too), still sit on
+   the old history. Delete or rewrite them; do not merge one into `main`
+   as it is, that brings the old history back.
+   To check a ref, use `python tools/dev/grep_docx.py <patterns> --ref <ref>`
+   as well as `git grep`: a text search cannot reach inside a .docx (a zip),
+   and it does not look at file names.
 0b. **The title's mansion art**: the Victorian silhouette now on the title
    looked cheap next to the original's gloomy stone estate. A stone-estate
    rebuild exists on the local, unpushed branch `title-estate` (pixel-textured
@@ -125,8 +122,8 @@ fails on the old code (the fix disabled, the test run, the file restored).
 2. `docs/game-design-doc.docx` still had the pre-rebrand names and the original
    game's title. `git grep` cannot read a .docx, so the earlier "finds nothing"
    claims skipped it. Fixed; `tools/dev/grep_docx.py` searches inside .docx
-   files (patterns are arguments). Next up 0: the working tree is clean now,
-   but commit 71792ab and GitHub's `main` still hold the old content.
+   files (patterns are arguments). The old versions are out of the history of
+   `main` too (Next up 0).
 3. The release zips lacked `credits/` (the OFL text and the LPC artist lists):
    the Package step copies it.
 4. A full-screen card only froze the kid: Tab and the dog could walk off the
@@ -142,10 +139,10 @@ fails on the old code (the fix disabled, the test run, the file restored).
 Tests: 22/22 headless tests pass with no script errors. Proofs: removing the
 fix makes the new checks fail (dialogue cancel, pause gate, five `Party.frozen`
 guards, the stale wipe timer, the sinking rat, the settings guards);
-`grep_docx.py --ref d2d2c5e` finds the 10 old-name hits and exits 1.
-Not fixed, for the owner: the history purge (Next up 0) and the unpushed
-commits (GitHub's `main` is still the pre-purge history). The published
-tech-demo zips still lack `credits/` until the release is run again.
+`grep_docx.py` found the 10 old-name hits in the commit before the fix (that
+version of the file has since been purged from the history).
+Not fixed, for the owner: the published tech-demo zips still lack `credits/`
+until the release is run again.
 
 ## Done: repo audit and hygiene (2026-10-19)
 
